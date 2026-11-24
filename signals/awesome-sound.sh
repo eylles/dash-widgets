@@ -282,7 +282,7 @@ update_all() {
 main() {
     pactl --client-name="$client_name" subscribe 2>/dev/null | \
     grep --line-buffered --extended-regexp "Event 'change' on (sink|source) #" | \
-    while read -r event; do
+    while IFS= read -r event; do
         msgp "updating on event $event"
         update_all
     done
