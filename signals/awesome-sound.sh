@@ -199,6 +199,7 @@ update_device_state() {
 
     pactl list "${type}s" | {
         changed=0
+        # trying to use 'while IFS= read -r line; do' fails and parses no output whatsoever, idk why
         while read -r line; do
             case "$line" in
                 Name:*)
