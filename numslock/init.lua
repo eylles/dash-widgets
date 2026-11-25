@@ -44,4 +44,12 @@ awesome.connect_signal("leds::numslock", function(s)
     numslock:check(s)
 end)
 
+awesome.connect_signal("status::usb-keyboard", function(status)
+    if status == "connected" then
+        numslock.visible = true
+    else
+        numslock.visible = false
+    end
+end )
+
 return numslock
