@@ -10,6 +10,7 @@ local numslock = wibox.widget {
 }
 
 numslock.click_to_toggle = false
+numslock.visible = true
 
 numslock:buttons(
     awful.util.table.join(
