@@ -11,6 +11,7 @@ local numslock = wibox.widget {
 
 numslock.click_to_toggle = false
 numslock.visible = true
+numslock.use_usb_kb_signal = false
 
 numslock:buttons(
     awful.util.table.join(
@@ -46,10 +47,12 @@ awesome.connect_signal("leds::numslock", function(s)
 end)
 
 awesome.connect_signal("status::usb-keyboard", function(status)
-    if status == "connected" then
-        numslock.visible = true
-    else
-        numslock.visible = false
+    if numslock.use_usb_kb_signal then
+        if status == "connected" then
+            numslock.visible = true
+        else
+            numslock.visible = false
+        end
     end
 end )
 
