@@ -41,11 +41,11 @@ function brightness.new(options)
 
     local is_dragging = false
 
-    local signal_volume = "brightness::level"
-    local set_vol_cmd  = "blight s"
+    local signal_brightness = "brightness::level"
+    local set_bri_cmd  = "blight s"
 
     -- the slider itself
-    local vol_slide = wibox.widget {
+    local bri_slide = wibox.widget {
         max_value = 100,
         value = 0,
         background_color = col_bg,
@@ -74,12 +74,12 @@ function brightness.new(options)
         widget = wibox.container.place
     }
 
-    local volume_widget = wibox.widget {
+    local brightness_widget = wibox.widget {
         {
             icon_widget,
             right = 5, widget = wibox.container.margin
         },
-        vol_slide,
+        bri_slide,
         forced_height = icon_img.height,
         layout = wibox.layout.align.horizontal,
     }
@@ -93,11 +93,11 @@ function brightness.new(options)
             end
         })
 
-    vol_slide:connect_signal("property::value",
+    bri_slide:connect_signal("property::value",
         function()
             if is_dragging then
-                local volume_level = vol_slide:get_value()
-                awful.spawn(set_vol_cmd .. volume_level .. "%", false)
+                local brightness_level = bri_slide:get_value()
+                awful.spawn(set_bri_cmd .. brightness_level .. "%", false)
                 if drag_state_end.started then
                     drag_state_end:again()
                 else
@@ -107,13 +107,13 @@ function brightness.new(options)
         end
     )
 
-    vol_slide:connect_signal("drag_start",
+    bri_slide:connect_signal("drag_start",
         function()
             is_dragging = true
         end
     )
 
-    vol_slide:connect_signal("drag_end",
+    bri_slide:connect_signal("drag_end",
         function()
             if drag_state_end.started then
                 drag_state_end:again()
@@ -123,43 +123,43 @@ function brightness.new(options)
         end
     )
 
-    awesome.connect_signal(signal_volume,
-        function(volume)
-            volume = tonumber(volume) or 0
-            local widget_volue = vol_slide:get_value()
-            if volume ~= widget_volue then
-                vol_slide:set_value(volume)
+    awesome.connect_signal(signal_brightness,
+        function(brightness)
+            brightness = tonumber(brightness) or 0
+            local widget_level = bri_slide:get_value()
+            if brightness ~= widget_level then
+                bri_slide:set_value(brightness)
             end
-            volume = nil
+            brightness = nil
             collectgarbage("collect")
         end)
 
-    volume_widget.set_volume = function (self, operation, value)
+    brightness_widget.set_level = function (self, operation, value)
         is_dragging = true
-        local volume = vol_slide:get_value()
+        local brightness = bri_slide:get_value()
         if operation == "+" then
-            volume = math.min(volume + value, 100)
+            brightness = math.min(brightness + value, 100)
         elseif operation == "-" then
-            volume = math.max(0, volume - value)
+            brightness = math.max(0, brightness - value)
         end
-        vol_slide:set_value(volume)
-        volume = nil
+        bri_slide:set_value(brightness)
+        brightness = nil
         collectgarbage("collect")
     end
 
-    vol_slide:buttons(awful.util.table.join(
-        awful.button({  }, 4, function() volume_widget:set_volume("+", 1) end),
-        awful.button({  }, 5, function() volume_widget:set_volume("-", 1) end)
+    bri_slide:buttons(awful.util.table.join(
+        awful.button({  }, 4, function() brightness_widget:set_level("+", 1) end),
+        awful.button({  }, 5, function() brightness_widget:set_level("-", 1) end)
     ))
 
     -- Hover thingy
-    vol_slide:connect_signal("mouse::enter", function(c)
+    bri_slide:connect_signal("mouse::enter", function(c)
         local wb = mouse.current_wibox
         old_cursor, old_wibox = wb.cursor, wb
         wb.cursor = "hand1"
     end)
 
-    vol_slide:connect_signal("mouse::leave", function(c)
+    bri_slide:connect_signal("mouse::leave", function(c)
         if old_wibox then
             old_wibox.cursor = old_cursor
             old_wibox = nil
@@ -181,7 +181,7 @@ function brightness.new(options)
         end
     end)
 
-    return volume_widget
+    return brightness_widget
 end
 
 return brightness
