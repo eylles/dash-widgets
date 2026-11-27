@@ -6,8 +6,8 @@ status="disconnected"
 OLD_STATUS=""
 
 cont=0
-c=450
-rr=500
+milisecs=450
+jitter_range="1-500"
 
 get_exkb_status () {
     if lsusb | grep -qi keyboard >/dev/null; then
@@ -35,9 +35,9 @@ main () {
             send_signal "$status"
             OLD_STATUS="$status"
         fi
-        r=$(shuf -i 1-$rr -n 1)
-        d=$(( c + r ))
-        time="0.${d}"
+        jitter=$(shuf -i $jitter_range -n 1)
+        millis=$(( milisecs + jitter ))
+        time="0.${millis}"
         sleep "$time"
     done
 }

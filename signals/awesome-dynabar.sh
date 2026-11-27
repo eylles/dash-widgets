@@ -4,7 +4,8 @@ awesome-client 'awesome.emit_signal("bar::max",false)'
 
 cont=0
 
-c=225
+milisecs=225
+jitter_range="10-100"
 
 main () {
     CURR=0
@@ -28,9 +29,9 @@ main () {
             awesome-client 'awesome.emit_signal("bar::max",false)'
             CURR=0
         fi
-        r=$(shuf -i 10-100 -n 1)
-        d=$(( c + r ))
-        time="0.${d}"
+        jitter=$(shuf -i $jitter_range -n 1)
+        millis=$(( milisecs + jitter ))
+        time="0.${millis}"
         sleep "$time"
     done
 }
