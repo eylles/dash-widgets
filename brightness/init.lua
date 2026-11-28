@@ -37,7 +37,7 @@ function brightness.new(options)
     local col_bg = options and options.col_bg or col_fg_darker or "#006666"
     local bar_height = options and options.bar_height or 5
     local bar_shape  = options and options.bar_shape or gears.shape.rounded_bar
-    local icon_img = options and options.icon_paths or {}
+    local icon_img = options and options.icon or {}
 
     local is_dragging = false
 
@@ -65,7 +65,7 @@ function brightness.new(options)
     local icon_widget = wibox.widget {
         {
             id = "icon",
-            image = icon_img.internal,
+            image = icon_img.path,
             forced_height = icon_img.height,
             halign = "center",
             valign = "center",
