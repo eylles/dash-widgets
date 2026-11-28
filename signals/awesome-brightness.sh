@@ -10,7 +10,7 @@ brightness_signal="brightness::level"
 cont=0
 
 milisecs=200
-jitter_range="50-250"
+jitter_range="10-150"
 
 sig_handler () {
     cont=1
