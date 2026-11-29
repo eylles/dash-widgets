@@ -69,7 +69,7 @@ function sound.new(options)
 
     -- the slider itself
     local vol_slide = wibox.widget {
-        max_value = 100,
+        maximum = 100,
         value = 0,
         background_color = col_bg,
         bar_color = col_bg,
