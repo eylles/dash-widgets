@@ -46,7 +46,7 @@ function brightness.new(options)
 
     -- the slider itself
     local bri_slide = wibox.widget {
-        max_value = 255,
+        maximum = 255,
         value = 0,
         background_color = col_bg,
         bar_color = col_bg,
