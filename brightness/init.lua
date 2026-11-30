@@ -42,7 +42,7 @@ function brightness.new(options)
     local is_dragging = false
 
     local signal_brightness = "brightness::level"
-    local set_bri_cmd  = "blight s"
+    local set_bri_cmd  = "blight s "
 
     -- the slider itself
     local bri_slide = wibox.widget {
@@ -97,7 +97,7 @@ function brightness.new(options)
         function()
             if is_dragging then
                 local brightness_level = bri_slide:get_value()
-                awful.spawn(set_bri_cmd .. brightness_level .. "%", false)
+                awful.spawn.with_shell(set_bri_cmd .. brightness_level)
                 if drag_state_end.started then
                     drag_state_end:again()
                 else
@@ -138,7 +138,7 @@ function brightness.new(options)
         is_dragging = true
         local brightness = bri_slide:get_value()
         if operation == "+" then
-            brightness = math.min(brightness + value, 100)
+            brightness = math.min(brightness + value, 255)
         elseif operation == "-" then
             brightness = math.max(0, brightness - value)
         end
